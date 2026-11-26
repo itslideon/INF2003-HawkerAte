@@ -62,7 +62,7 @@ export default function CentreAdminPage() {
       <Navigation />
       <div className="flex w-full flex-1 flex-col items-start gap-6 px-4 py-8 sm:px-8 lg:px-16 lg:py-[54px]">
         <Reveal className="flex w-full flex-col items-start gap-2">
-          <p className="text-xs font-bold uppercase text-coral">Centre admin</p>
+          <p className="text-xs font-bold uppercase text-coral-ink">Centre admin</p>
           <h1 className="text-[32px] font-extrabold leading-[1.1] text-ink sm:text-[46px] sm:leading-[1.05]">
             {state.status === 'ready' ? state.data.centre_name : (centre?.name ?? 'Centre admin')}
           </h1>
@@ -166,7 +166,7 @@ function Rating({ stall, available }) {
 
 function Flag({ children }) {
   return (
-    <span className="ml-2 inline-block rounded-full bg-coral/15 px-2 py-0.5 text-[10px] font-bold uppercase text-coral">
+    <span className="ml-2 inline-block rounded-full bg-coral/15 px-2 py-0.5 text-[10px] font-bold uppercase text-coral-ink">
       {children}
     </span>
   )

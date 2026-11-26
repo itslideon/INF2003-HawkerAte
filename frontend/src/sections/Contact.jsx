@@ -31,7 +31,7 @@ export default function Contact() {
       <div className="flex w-full flex-1 flex-col items-start gap-10 px-4 py-10 sm:px-8 lg:flex-row lg:gap-[74px] lg:px-16 lg:py-12">
         <Reveal className="flex w-full flex-col items-start gap-7 lg:w-[430px] lg:shrink-0">
           <div className="flex w-full flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-coral">Talk to us</p>
+            <p className="text-xs font-bold uppercase text-coral-ink">Talk to us</p>
             <h2 className="text-[32px] font-extrabold leading-[1.1] text-ink sm:text-[46px] sm:leading-[1.05]">Let's share a table.</h2>
             <p className="text-base leading-[1.5] text-muted">
               Questions or feedback about the project? Leave a note below.

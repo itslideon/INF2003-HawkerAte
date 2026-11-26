@@ -77,7 +77,7 @@ export default function Insights() {
       <div className="flex w-full flex-col items-start gap-5 px-4 pb-9 pt-7 sm:px-8 lg:px-12">
         <Reveal className="flex w-full flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-1">
-            <p className="text-xs font-bold text-coral">SALES INSIGHTS</p>
+            <p className="text-xs font-bold text-coral-ink">SALES INSIGHTS</p>
             <h2 className="text-[26px] font-extrabold text-ink sm:text-[34px]">What's selling</h2>
           </div>
           <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ export default function Insights() {
               topStalls.map((stall, index) => (
                 <div key={stall.stall_id} className="flex w-full flex-col items-start gap-2">
                   <div className="flex w-full items-start gap-2.5">
-                    <p className="w-5 text-[13px] font-extrabold text-coral">{String(index + 1).padStart(2, '0')}</p>
+                    <p className="w-5 text-[13px] font-extrabold text-coral-ink">{String(index + 1).padStart(2, '0')}</p>
                     <div className="flex flex-1 flex-col items-start gap-0.5">
                       <p className="text-sm font-bold text-ink">
                         {stall.stall_name}

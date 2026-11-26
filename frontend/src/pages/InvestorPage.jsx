@@ -57,7 +57,7 @@ export default function InvestorPage() {
                 const takings = Number(centre.total_takings) || 0
                 return (
                   <tr key={centre.centre_id} className="border-b border-border/60 last:border-0">
-                    <td className="px-4 py-3 font-extrabold text-coral">{String(index + 1).padStart(2, '0')}</td>
+                    <td className="px-4 py-3 font-extrabold text-coral-ink">{String(index + 1).padStart(2, '0')}</td>
                     <td className="px-3 py-3 font-bold text-ink">{centre.centre_name}</td>
                     <td className="px-3 py-3 text-right text-ink">{count(centre.stall_count)}</td>
                     <td className="px-3 py-3">
@@ -98,7 +98,7 @@ export default function InvestorPage() {
       <Navigation />
       <div className="flex w-full flex-1 flex-col items-start gap-6 px-4 py-8 sm:px-8 lg:px-16 lg:py-[54px]">
         <Reveal className="flex w-full flex-col items-start gap-2">
-          <p className="text-xs font-bold uppercase text-coral">Investor view</p>
+          <p className="text-xs font-bold uppercase text-coral-ink">Investor view</p>
           <h1 className="text-[32px] font-extrabold leading-[1.1] text-ink sm:text-[46px] sm:leading-[1.05]">
             Centre ranking
           </h1>

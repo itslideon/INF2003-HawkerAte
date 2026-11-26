@@ -50,6 +50,7 @@ async function loadCentre(centre) {
 
 export function MenuProvider({ children }) {
   const [state, setState] = useState(INITIAL_STATE)
+  const [attempt, setAttempt] = useState(0) // bumped by retry() to run the first load again
   const [region, setRegion] = useState('All') // map region filter, also narrows the centre dropdown
   const requestId = useRef(0) // ignore a response if the diner has since picked something else
 
@@ -74,6 +75,11 @@ export function MenuProvider({ children }) {
     return () => {
       cancelled = true
     }
+  }, [attempt])
+
+  const retry = useCallback(() => {
+    setState(INITIAL_STATE)
+    setAttempt((n) => n + 1)
   }, [])
 
   const latest = useRef(state)
@@ -109,8 +115,8 @@ export function MenuProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ ...state, region, setRegion, selectCentre, selectStall }),
-    [state, region, selectCentre, selectStall],
+    () => ({ ...state, region, setRegion, selectCentre, selectStall, retry }),
+    [state, region, selectCentre, selectStall, retry],
   )
 
   return <MenuContext.Provider value={value}>{children}</MenuContext.Provider>

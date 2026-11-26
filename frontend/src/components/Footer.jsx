@@ -31,53 +31,53 @@ export default function Footer() {
 
         <div className="flex flex-wrap gap-12">
           <div className="flex flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-white/40">Explore</p>
+            <p className="text-xs font-bold uppercase text-white/55">Explore</p>
             {exploreLinks.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(event) => scrollToSection(event, link.id)}
-                className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+                className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
               >
                 {link.label}
               </a>
             ))}
             <Link
               to="/map"
-              className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+              className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
             >
               Map
             </Link>
           </div>
 
           <div className="flex flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-white/40">Dashboards</p>
+            <p className="text-xs font-bold uppercase text-white/55">Dashboards</p>
             <Link
               to="/stall"
-              className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+              className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
             >
               Stall queue
             </Link>
             <Link
               to="/admin"
-              className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+              className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
             >
               Centre admin
             </Link>
             <Link
               to="/investor"
-              className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+              className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
             >
               Investor view
             </Link>
           </div>
 
           <div className="flex flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-white/40">Get in touch</p>
+            <p className="text-xs font-bold uppercase text-white/55">Get in touch</p>
             <a
               href="#contact"
               onClick={(event) => scrollToSection(event, 'contact')}
-              className="text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
+              className="py-1 text-sm text-white/70 transition-opacity duration-200 hover:opacity-60"
             >
               Contact us
             </a>
@@ -86,7 +86,7 @@ export default function Footer() {
       </div>
 
       <div className="flex w-full flex-col items-start gap-2 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-white/40">© {new Date().getFullYear()} HawkerAte. Made for Singapore's hawker centres.</p>
+        <p className="text-xs text-white/60">© {new Date().getFullYear()} HawkerAte. Made for Singapore's hawker centres.</p>
       </div>
     </footer>
   )

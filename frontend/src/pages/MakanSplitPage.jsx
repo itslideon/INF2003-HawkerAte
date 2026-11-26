@@ -71,7 +71,7 @@ export default function MakanSplitPage() {
       <Navigation />
       <div className="flex w-full flex-1 flex-col items-start gap-6 px-4 py-8 sm:px-8 lg:px-16 lg:py-[54px]">
         <Reveal className="flex w-full flex-col items-start gap-2">
-          <p className="text-xs font-bold uppercase text-coral">Order {orderId}</p>
+          <p className="text-xs font-bold uppercase text-coral-ink">Order {orderId}</p>
           <h1 className="text-[32px] font-extrabold leading-[1.1] text-ink sm:text-[46px] sm:leading-[1.05]">
             Makan split
           </h1>
@@ -100,7 +100,7 @@ function Notice({ title, text }) {
 
 function ErrorLine({ children }) {
   return (
-    <p role="alert" className="w-full rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral">
+    <p role="alert" className="w-full rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral-ink">
       {children}
     </p>
   )

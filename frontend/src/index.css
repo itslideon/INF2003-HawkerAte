@@ -4,11 +4,12 @@
   --color-cream: #f7f2e7;
   --color-surface: #fffdf8;
   --color-ink: #17251d;
-  --color-muted: #6f776f;
+  --color-muted: #666e66;
   --color-forest: #234b35;
   --color-forest-dark: #193127;
   --color-lime: #ddf06b;
   --color-coral: #f05a3c;
+  --color-coral-ink: #c63f23; /* coral for small text and white-on-coral buttons: 4.5:1 or better */
   --color-border: #d9ddd3;
   --color-success: #397a50;
   --color-amber: #f2b84b;

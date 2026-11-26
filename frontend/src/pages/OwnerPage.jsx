@@ -45,7 +45,7 @@ export default function OwnerPage() {
       <div className="flex w-full flex-1 flex-col items-start gap-6 px-4 pb-10 pt-8 sm:px-8 lg:px-16 lg:pt-9">
         <Reveal className="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex w-full max-w-[640px] flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-coral">Stall owner</p>
+            <p className="text-xs font-bold uppercase text-coral-ink">Stall owner</p>
             <h1 className="text-[32px] font-extrabold leading-[1.05] text-ink sm:text-[46px]">
               Today's takings
             </h1>

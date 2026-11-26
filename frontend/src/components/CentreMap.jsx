@@ -146,8 +146,8 @@ export default function CentreMap({ showChips = true, showUnplaced = true, mapCl
           />
         )}
         <p className="max-w-[640px] text-xs leading-[1.5] text-muted">
-          Showing {placed.length} of {centres.length} centres. The dark pin is your centre. Regions are approximate, as the
-          NEA data has no region field.
+          Showing {placed.length} of {centres.length} centres.{selected && hasPoint(selected) ? ' The dark pin is your centre.' : ''}{' '}
+          Regions are approximate, as the NEA data has no region field.
         </p>
 
         {showUnplaced && region === 'All' && unplaced.length > 0 && (

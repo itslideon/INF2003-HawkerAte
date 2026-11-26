@@ -25,7 +25,7 @@ export default function Login() {
       <div className="flex w-full flex-1 flex-col items-center gap-10 px-4 py-10 sm:px-8 lg:flex-row lg:gap-[72px] lg:px-16 lg:py-[54px]">
         <Reveal className="flex w-full flex-1 flex-col items-start gap-7">
           <div className="flex w-full flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-coral">Welcome back</p>
+            <p className="text-xs font-bold uppercase text-coral-ink">Welcome back</p>
             <h1 className="text-[34px] font-extrabold leading-[1.05] text-ink sm:text-[46px]">
               Your next meal is waiting.
             </h1>

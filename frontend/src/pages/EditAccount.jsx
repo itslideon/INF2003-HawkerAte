@@ -38,7 +38,7 @@ export default function EditAccount() {
       <div className="flex w-full flex-1 flex-col items-start gap-8 px-4 py-8 sm:px-8 lg:flex-row lg:gap-14 lg:px-16 lg:py-[42px]">
         <Reveal className="flex w-full flex-col items-start gap-[26px] lg:w-[390px] lg:shrink-0">
           <div className="flex w-full flex-col items-start gap-3">
-            <p className="text-xs font-bold uppercase text-coral">Account settings</p>
+            <p className="text-xs font-bold uppercase text-coral-ink">Account settings</p>
             <h1 className="text-[32px] font-extrabold leading-[1.1] text-ink sm:text-[46px] sm:leading-[1.05]">Make it yours.</h1>
             <p className="text-base leading-[1.5] text-muted">
               Keep your contact details up to date for a smoother next order.

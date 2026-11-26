@@ -166,7 +166,7 @@ function CentrePicker({ hasBasket }) {
       )}
       {switching && <p className="text-xs text-muted">Loading the centre…</p>}
       {switchError && (
-        <p role="alert" className="text-xs font-semibold text-coral">
+        <p role="alert" className="text-xs font-semibold text-coral-ink">
           Couldn't load that centre. Still showing {centre?.name}. Try again.
         </p>
       )}
@@ -191,14 +191,14 @@ function CentreSummary() {
 
 function StepLabel({ step, children }) {
   return (
-    <p className="text-[11px] font-bold uppercase text-coral">
+    <p className="text-[11px] font-bold uppercase text-coral-ink">
       Step {step} <span className="text-muted">·</span> <span className="text-ink">{children}</span>
     </p>
   )
 }
 
 export default function Order() {
-  const { status, stall, stalls, dishes, selectStall, switching, switchError } = useMenu()
+  const { status, stall, stalls, dishes, selectStall, switching, switchError, retry } = useMenu()
   const [activeFilter, setActiveFilter] = useState(FILTERS[0])
   const [search, setSearch] = useState('')
   const [viewMode, setViewMode] = useState('grid')
@@ -222,7 +222,15 @@ export default function Order() {
       <StatusMessage
         title="Menu unavailable right now"
         body="Can't reach the API. Make sure backend/app.py is running and VITE_API_BASE_URL is set."
-      />
+      >
+        <button
+          type="button"
+          onClick={retry}
+          className="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition-opacity duration-200 hover:opacity-60"
+        >
+          Try again
+        </button>
+      </StatusMessage>
     )
   }
 
@@ -245,7 +253,7 @@ export default function Order() {
       <div className="flex w-full flex-1 flex-col gap-6 px-4 py-8 sm:px-8 lg:flex-row lg:gap-[30px] lg:px-12 lg:py-[34px]">
         <div className="flex flex-1 flex-col items-start gap-[22px]">
           <Reveal className="flex w-full flex-col items-start gap-1">
-            <p className="text-xs font-bold uppercase text-coral">Order</p>
+            <p className="text-xs font-bold uppercase text-coral-ink">Order</p>
             <h2 className="text-[28px] font-extrabold text-ink sm:text-[34px]">What are you craving?</h2>
             <p className="text-sm text-muted">
               Dine-in at {stall.name}
@@ -293,7 +301,7 @@ export default function Order() {
               </div>
               {switching && <p className="text-xs text-muted">Loading the menu…</p>}
               {switchError && (
-                <p role="alert" className="text-xs font-semibold text-coral">
+                <p role="alert" className="text-xs font-semibold text-coral-ink">
                   Couldn't load that stall's menu. Still showing {stall.name}. Try again.
                 </p>
               )}

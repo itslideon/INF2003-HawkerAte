@@ -84,7 +84,7 @@ export default function RefundPanel({ stallId, onRefunded }) {
               type="button"
               onClick={confirmRefund}
               disabled={busy}
-              className="rounded-full bg-coral px-4 py-2 text-xs font-bold text-white transition-opacity duration-200 hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-full bg-coral-ink px-4 py-2 text-xs font-bold text-white transition-opacity duration-200 hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {busy ? 'Refunding…' : 'Yes, refund'}
             </button>
@@ -112,7 +112,7 @@ export default function RefundPanel({ stallId, onRefunded }) {
       )}
 
       {error && (
-        <p role="alert" className="w-full rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral">
+        <p role="alert" className="w-full rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral-ink">
           {error}
         </p>
       )}
