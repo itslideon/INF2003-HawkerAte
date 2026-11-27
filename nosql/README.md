@@ -46,3 +46,5 @@ python nosql/seed.py
 - `investor_watchlist` — optional collection; the investor **page** reads `GET /investor/rank` (SQL), not this collection.
 
 This is the NoSQL side of the project, not a copy of the SQL ledger. Field names like `stall_id` / `order_id` match the MariaDB columns, stored as strings (`"1"` for id `1`).
+
+Same-read timing vs MariaDB: `python nosql/perf/speed_test.py` (`nosql/perf/README.md`).

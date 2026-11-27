@@ -1,10 +1,7 @@
 -- =====================================================
 -- 01_core.sql
--- Owner: TANVI  (does NOT own pay txns / Mongo / UI)
--- Core entities: hawker_centre, stall, menu_item, customer, wallet
--- Relationships: centre 1-M stall; stall 1-M menu_item; customer 1-1 wallet
--- Do NOT add order/payment/ledger columns here — those live in
--- Lideon's 02_fintech.sql. Leave the boxes empty for him.
+-- Centres, stalls, menu, customers, wallets.
+-- Orders / payments / ledger are in 02_fintech.sql.
 -- =====================================================
 
 CREATE TABLE hawker_centre (
@@ -23,11 +20,9 @@ CREATE TABLE stall (
     stall_id        INT AUTO_INCREMENT PRIMARY KEY,
     centre_id       INT NOT NULL,
     name            VARCHAR(150) NOT NULL,
-    -- cuisine_type: free text, populated by Lancea during data load
     cuisine_type    VARCHAR(100),
-    -- grade: nullable until SFA data is loaded (dataset 3, optional)
     grade           CHAR(1),
-    -- operating hours: nullable until the owner sets them; both set or both NULL
+    -- hours: both set or both NULL (CHECK below)
     open_time       TIME,
     close_time      TIME,
     is_deleted      TINYINT(1) NOT NULL DEFAULT 0,      -- soft delete only, never hard-delete a stall
@@ -56,8 +51,7 @@ CREATE TABLE customer (
     customer_id     INT AUTO_INCREMENT PRIMARY KEY,
     name            VARCHAR(150),                       -- NULL allowed = guest
     email           VARCHAR(255) UNIQUE,
-    -- Auth (password hash etc.) is out of scope for this module —
-    -- to confirm with Kristen. No credential storage here for now.
+    -- no password column; login is simulated in the UI
     created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -68,6 +62,6 @@ CREATE TABLE wallet (
     updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_wallet_customer FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
     CONSTRAINT chk_wallet_balance CHECK (balance >= 0)
-    -- balance must only ever change via ledger_entry inserts (Lideon) — never a manual UPDATE
+    -- live app changes balance only together with a ledger_entry row
 ) ENGINE=InnoDB;
 

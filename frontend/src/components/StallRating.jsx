@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getStallRating } from '../lib/reviewsApi.js'
 
-// Shows the real average rating once GET /stalls/:id/reviews exists (see
-// src/lib/reviewsApi.js); until then it stays quiet rather than showing a
-// fake "★ 4.8" like the old copy did.
+// Average from GET /stalls/:id/reviews. Hidden while loading or if Mongo is down.
 export default function StallRating({ stallId, className = '' }) {
   const [rating, setRating] = useState(undefined) // undefined = loading, null = unavailable
 

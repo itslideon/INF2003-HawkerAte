@@ -3,9 +3,7 @@ import Reveal from '../components/Reveal.jsx'
 import heroDish from '../assets/home-hero-dish.png'
 import { useMenu } from '../context/MenuContext.jsx'
 
-// Real counts only: the centres, stalls and menu already loaded by MenuContext (no extra requests).
-// "—" while loading or when the API is unreachable. Average rating and pickup time are not
-// tracked anywhere, so they are not shown (the old copy had invented 4.8/5 and 18 min).
+// Counts from MenuContext (centres / stalls / dishes). "—" if the API is down.
 export default function Home() {
   const { centres, centre, stalls, stall, dishes } = useMenu()
 

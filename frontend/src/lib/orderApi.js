@@ -3,10 +3,8 @@
 
 import { apiPost } from './api.js'
 
-// Stopgap: the app's login is fake (customer_id = email) but the API needs a real int
-// customer_id that has a wallet in MariaDB. Default 1 is the seeded Test User in
-// sql/schema/test_inserts.sql; set VITE_DEMO_CUSTOMER_ID in frontend/.env to use another.
-// Replace with the real id once signup exists.
+// Login is localStorage only. Checkout always pays as this integer wallet
+// (default 1 from test_inserts.sql — only $3.50; demo uses VITE_DEMO_CUSTOMER_ID=5).
 export const DEMO_CUSTOMER_ID = Number(import.meta.env.VITE_DEMO_CUSTOMER_ID) || 1
 
 export function payOrder({ customerId, stallId, basketEntries, method }) {

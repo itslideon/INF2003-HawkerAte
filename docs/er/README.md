@@ -10,8 +10,8 @@ It covers every table in the four schema files:
 |---|---|---|
 | blue | `sql/schema/01_core.sql` | hawker_centre, stall, menu_item, customer, wallet |
 | orange | `sql/schema/02_fintech.sql` | orders, order_line, payment, ledger_entry |
-| (new) | `sql/schema/03_split.sql` | dining_session, session_member |
-| (new) | `sql/schema/04_queue.sql` | stall_queue |
+| split | `sql/schema/03_split.sql` | dining_session, session_member |
+| queue | `sql/schema/04_queue.sql` | stall_queue |
 
 ## Relationships
 

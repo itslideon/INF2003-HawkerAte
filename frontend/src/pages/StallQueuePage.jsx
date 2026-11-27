@@ -8,13 +8,9 @@ import { useSingleFlight } from '../lib/singleFlight.js'
 
 const POLL_MS = 3000
 
-// Cook view for one stall: lists GET /stalls/:id/queue and lets the cook call
-// POST /orders/:id/ready, which takes the order off the line. Diners poll their own
-// ticket (GET /orders/:id/queue), so their screen moves when the cook presses Ready.
-// Single-stall MVP, same as the diner side: uses the first stall from MenuContext.
-// No staff login exists yet, so this page is open to anyone who knows /stall.
-// A busy stall can have thousands of orders waiting (after the generated data load), so the cook sees
-// only the next few by default.
+// Cook view: GET /stalls/:id/queue and POST /orders/:id/ready. StallSwitcher
+// picks the stall. No staff login — anyone with /stall can mark ready. After a
+// big generate_orders run the line is capped (show-all to expand).
 const VISIBLE = 8
 
 export default function StallQueuePage() {

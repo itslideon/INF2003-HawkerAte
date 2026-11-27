@@ -5,7 +5,7 @@ Uses the same rules as POST /orders/pay: one SQL transaction per order,
 wallet updates only via ledger_entry, total = sum of order lines.
 Writes order ids to etl/raw/generated_orders.csv for the Mongo event loader.
 
-Payment-method mix (Lancea / Iter 2). MAS national retail stats are not
+Payment-method mix. MAS national retail stats are not
 stall-level PayNow; hawkers stay a bit more cash. Pick method with these
 weights, then check the result with sql/queries/payment_method_mix.sql:
 
@@ -36,7 +36,6 @@ METHOD_WEIGHTS = {"paynow": 0.45, "card": 0.20, "cash": 0.35}
 METHODS = tuple(METHOD_WEIGHTS.keys())
 WEIGHTS = tuple(METHOD_WEIGHTS.values())
 SEED_WALLET = Decimal("500.00")
-# Iter 3: thousands. Iter 4 load test is ~50k — do not use that as the default.
 DEFAULT_N = 2000
 # Hawker hours in Singapore. Lunch 12–2 biggest, dinner 6–8 smaller.
 # SQL TIMESTAMP is written as SGT wall-clock with session +08:00.

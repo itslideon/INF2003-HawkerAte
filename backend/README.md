@@ -47,7 +47,7 @@ Mongo analytics (Wileen; `payment_events`):
 - `GET /analytics/payments/by-stall`
 - `GET /analytics/payments/by-method` — optional `?stall_id=`
 - `GET /analytics/payments/net-by-stall` — gross / refunded / net
-- `GET /analytics/payments/reconcile` — Mongo vs MariaDB `SUM(payment.amount)` (`all_match`)
+- `GET /analytics/payments/reconcile` — Mongo vs MariaDB `SUM(payment.amount)` (`all_match`, `checked_at`)
 
 ## Setup
 
@@ -63,7 +63,7 @@ pip install -r backend/requirements.txt
 python backend/app.py
 ```
 
-Restart the process after changing `.env` (it is read at startup).
+Restart the process after changing `.env` (it is read at startup). Each MariaDB connection sets `time_zone = '+08:00'` so `CURDATE()` / `HOUR()` are Singapore time.
 
 Frontend: `VITE_API_BASE_URL=http://localhost:3000` in `frontend/.env`.
 

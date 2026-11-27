@@ -58,6 +58,8 @@ Folder READMEs have the extra detail (Windows MariaDB, PowerShell `curl`, Atlas,
 
 The diner Order page has a **centre dropdown** (`GET /centres`, sorted by name). Default is the first centre (often ABC Brickworks after the NEA load) or the last one saved in the browser. Stall chips switch cuisine at that centre. Dish photos are frontend-only (`frontend/src/lib/dishPhoto.js`).
 
+Flask and the order generator set MariaDB `time_zone = '+08:00'`. Optional speed check (same reads in SQL and Mongo): `python nosql/perf/speed_test.py` — MariaDB is local, Atlas times include network. Reconcile totals are live (`checked_at`); do not paste an old screenshot into the report.
+
 ## Design notes
 
 Payments are simulated. One checkout is one SQL transaction; a Mongo payment event is written only after that commit succeeds. Wallet balances change through ledger rows, not by editing `wallet.balance` directly. Refunds add a reversing ledger entry instead of deleting history. Stall rows are soft-deleted. Ids are MariaDB `INT AUTO_INCREMENT`; Mongo stores the same values as strings (`"1"`).
