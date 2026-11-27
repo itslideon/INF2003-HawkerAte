@@ -79,7 +79,7 @@ With the backend running:
 curl http://localhost:3000/analytics/payments/reconcile
 ```
 
-`"all_match": true` means every stall has the same total and the same number of payments in MariaDB and Mongo.
+`"all_match": true` means every stall has the same total and the same number of payments in MariaDB and Mongo. The counts are live (`checked_at` in the JSON) — a shared Atlas cluster plus anyone else's test pays will change them, so do not paste an old 210 / $1,683 figure into the report.
 
 ### If you wipe or regenerate orders
 

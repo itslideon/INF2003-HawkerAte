@@ -39,7 +39,8 @@ SEED_WALLET = Decimal("500.00")
 # Iter 3: thousands. Iter 4 load test is ~50k — do not use that as the default.
 DEFAULT_N = 2000
 # Hawker hours in Singapore. Lunch 12–2 biggest, dinner 6–8 smaller.
-# Stored on the order as UTC so Mongo payments-by-hour matches SGT clocks.
+# SQL TIMESTAMP is written as SGT wall-clock with session +08:00.
+# Mongo CSV keeps the same instant as UTC (…Z).
 SGT = ZoneInfo("Asia/Singapore")
 HOUR_WEIGHTS = {
     7: 1, 8: 1, 9: 1, 10: 1, 11: 2,
@@ -58,6 +59,7 @@ def get_conn():
         user=os.environ.get("DB_USER", "root"),
         password=os.environ.get("DB_PASSWORD", ""),
         database=os.environ.get("DB_NAME", "hawkerate"),
+        init_command="SET time_zone = '+08:00'",
     )
 
 
@@ -66,16 +68,15 @@ def _pick_method() -> str:
 
 
 def _pick_created_at() -> datetime:
-    """UTC datetime whose Singapore clock sits in a hawker rush hour."""
+    """Singapore datetime sitting in a hawker rush hour (tz-aware SGT)."""
     now_sgt = datetime.now(SGT)
     hour = random.choices(_HOUR_CHOICES, weights=_HOUR_WEIGHT_VALS, k=1)[0]
-    local = now_sgt.replace(
+    return now_sgt.replace(
         hour=hour,
         minute=random.randint(0, 59),
         second=random.randint(0, 59),
         microsecond=0,
     )
-    return local.astimezone(timezone.utc)
 
 
 def _load_menus(cur) -> dict[int, list[dict]]:
@@ -170,7 +171,7 @@ def generate_order(cur, stall_id: int, dishes: list[dict]) -> dict:
 
     method = _pick_method()
     created = _pick_created_at()
-    created_sql = created.replace(tzinfo=None)
+    created_sql = created.replace(tzinfo=None)  # SGT wall clock; session is +08:00
     cur.execute(
         """
         INSERT INTO orders (customer_id, stall_id, status, total_amount, created_at)
@@ -209,7 +210,7 @@ def generate_order(cur, stall_id: int, dishes: list[dict]) -> dict:
         "customer_id": customer_id,
         "amount": f"{total:.2f}",
         "method": method,
-        "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "created_at": created.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
 

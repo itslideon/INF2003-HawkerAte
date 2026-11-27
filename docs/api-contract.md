@@ -179,5 +179,7 @@ GET /analytics/payments/net-by-stall
   → [{ stall_id, gross, refunded, net, payment_count, refund_count }]
 
 GET /analytics/payments/reconcile
-  → { all_match, stalls: [{ stall_id, sql_total, sql_count, mongo_total, mongo_count, match }] }
+  → { all_match, checked_at, stalls: [{ stall_id, sql_total, sql_count, mongo_total, mongo_count, match }] }
+  Totals are live (local MariaDB vs the Atlas DB in .env). Do not copy an old
+  run into the report; screenshot or quote checked_at from the day you submit.
 ```

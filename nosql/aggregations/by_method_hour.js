@@ -11,7 +11,7 @@ db.payment_events.aggregate([
     $group: {
       _id: {
         method: "$method",
-        hour: { $hour: "$created_at" },
+        hour: { $hour: { date: "$created_at", timezone: "Asia/Singapore" } },
       },
       total: { $sum: "$amount" },
       count: { $sum: 1 },

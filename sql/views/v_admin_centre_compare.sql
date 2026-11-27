@@ -11,6 +11,10 @@
 --
 -- Ratings are not in MariaDB. GET /centres/:id/admin-summary adds
 -- avg_rating / low_rating from Mongo reviews (same stall_id).
+-- peak_hour is HOUR(created_at). Flask and generate_orders.py set
+-- time_zone = +08:00 so that is Singapore time, same as Mongo $hour
+-- with timezone Asia/Singapore. Older generated rows (UTC-naive insert)
+-- stay on the old clock until those orders are regenerated.
 
 CREATE OR REPLACE VIEW v_admin_centre_compare AS
 SELECT

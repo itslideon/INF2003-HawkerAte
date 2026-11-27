@@ -1299,7 +1299,11 @@ def payments_reconcile():
             "mongo_count": m_n,
             "match": match,
         })
-    return jsonify({"all_match": all_ok, "stalls": result})
+    return jsonify({
+        "all_match": all_ok,
+        "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "stalls": result,
+    })
 
 
 @app.get("/analytics/payments/net-by-stall")
